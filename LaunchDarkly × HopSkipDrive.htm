@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)file:///Users/oliviadiallo/Downloads/ld-hsd-onepager.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaunchDarkly × HopSkipDrive</title>
+<link href="./LaunchDarkly × HopSkipDrive_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --ld-dark: #0D0F14;
+    --ld-mid: #161A23;
+    --ld-border: #1F2533;
+    --ld-accent: #405BFF;
+    --ld-accent2: #7B61FF;
+    --ld-green: #00D4A1;
+    --ld-amber: #F5A623;
+    --ld-red: #FF5A5A;
+    --text-primary: #F0F2F8;
+    --text-secondary: #8B93A8;
+    --text-muted: #4A5168;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ld-dark);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 48px 40px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--ld-border);
+  }
+
+  .logo-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-ld {
+    width: 36px;
+    height: 36px;
+    background: var(--ld-accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: white;
+    letter-spacing: -1px;
+  }
+
+  .logo-sep {
+    width: 1px;
+    height: 28px;
+    background: var(--ld-border);
+  }
+
+  .logo-hsd {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  .header-meta {
+    text-align: right;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ld-accent);
+    background: rgba(64, 91, 255, 0.12);
+    border: 1px solid rgba(64, 91, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .header-date {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* HERO */
+  .hero {
+    margin-bottom: 48px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--ld-accent), var(--ld-accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 580px;
+  }
+
+  /* STACK COMPARISON */
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr;
+    gap: 0;
+    margin-bottom: 48px;
+    align-items: stretch;
+  }
+
+  .stack-col {
+    background: var(--ld-mid);
+    border: 1px solid var(--ld-border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .stack-col.ld-col {
+    border-color: rgba(64, 91, 255, 0.3);
+    background: linear-gradient(145deg, rgba(64,91,255,0.06), var(--ld-mid));
+  }
+
+  .stack-col h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    color: var(--text-secondary);
+  }
+
+  .stack-col.ld-col h3 { color: var(--ld-accent); }
+
+  .stack-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .stack-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .icon-dd { background: rgba(99, 62, 183, 0.2); }
+  .icon-fs { background: rgba(0, 128, 255, 0.15); }
+  .icon-bs { background: rgba(245, 166, 35, 0.15); }
+  .icon-ld { background: rgba(64, 91, 255, 0.2); }
+  .icon-green { background: rgba(0, 212, 161, 0.15); }
+
+  .stack-info {}
+  .stack-tool {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+  .stack-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arrow-svg {
+    color: var(--text-muted);
+  }
+
+  /* GAP CALLOUT */
+  .gap-bar {
+    background: rgba(255, 90, 90, 0.07);
+    border: 1px solid rgba(255, 90, 90, 0.2);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gap-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ld-red);
+    flex-shrink: 0;
+  }
+
+  .gap-bar p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .gap-bar strong { color: var(--text-primary); font-weight: 500; }
+
+  /* VALUE PROPS */
+  .value-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .value-card {
+    background: var(--ld-mid);
+    border: 1px solid var(--ld-border);
+    border-radius: 12px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .value-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .value-card.v1::before { background: linear-gradient(90deg, var(--ld-accent), var(--ld-accent2)); }
+  .value-card.v2::before { background: linear-gradient(90deg, var(--ld-green), #00A882); }
+  .value-card.v3::before { background: linear-gradient(90deg, var(--ld-amber), #E8921A); }
+
+  .value-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+
+  .v1 .value-num { color: var(--ld-accent); }
+  .v2 .value-num { color: var(--ld-green); }
+  .v3 .value-num { color: var(--ld-amber); }
+
+  .value-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .value-body {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* FIT SUMMARY */
+  .fit-section {
+    margin-bottom: 48px;
+  }
+
+  .fit-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+
+  .fit-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fit-row {
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    background: var(--ld-mid);
+    border: 1px solid var(--ld-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+
+  .fit-challenge {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .fit-solution {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .fit-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .badge-replace { background: rgba(64,91,255,0.15); color: var(--ld-accent); border: 1px solid rgba(64,91,255,0.3); }
+  .badge-add { background: rgba(0,212,161,0.12); color: var(--ld-green); border: 1px solid rgba(0,212,161,0.25); }
+  .badge-reduce { background: rgba(245,166,35,0.12); color: var(--ld-amber); border: 1px solid rgba(245,166,35,0.25); }
+
+  /* FOOTER */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--ld-border);
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .footer-cta {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ld-accent);
+  }
+
+  /* divider */
+  .divider {
+    height: 1px;
+    background: var(--ld-border);
+    margin-bottom: 24px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-lockup">
+      <div class="logo-ld">LD</div>
+      <div class="logo-sep"></div>
+      <div class="logo-hsd">HopSkipDrive</div>
+    </div>
+    <div class="header-meta">
+      <div class="tag">Observability Overview</div>
+      <div class="header-date">April 2026 · Confidential</div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>One platform.<br><span>Full release visibility.</span></h1>
+    <p class="hero-sub">LaunchDarkly connects your feature flags directly to observability signals — so when something breaks, you know exactly what changed, who's affected, and you can roll it back in 200ms.</p>
+  </div>
+
+  <!-- CURRENT STACK vs LD -->
+  <div class="section-label">Current Stack → LaunchDarkly Coverage</div>
+  <div class="stack-grid">
+
+    <div class="stack-col">
+      <h3>Today's Tools</h3>
+
+      <div class="stack-row">
+        <div class="stack-icon icon-dd">🐶</div>
+        <div class="stack-info">
+          <div class="stack-tool">Datadog</div>
+          <div class="stack-desc">Backend APM — Rails, Go, Redis, Sidekiq. Logs capped at 2 weeks. Expensive at scale.</div>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <div class="stack-icon icon-fs">🎬</div>
+        <div class="stack-info">
+          <div class="stack-tool">FullStory</div>
+          <div class="stack-desc">Session replay + user journey analytics. Strong on "what happened," weaker on "why."</div>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <div class="stack-icon icon-bs">🐛</div>
+        <div class="stack-info">
+          <div class="stack-tool">Bugsnag</div>
+          <div class="stack-desc">Error tracking bridging backend signals and front-end session data.</div>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <div class="stack-icon" style="background:rgba(255,90,90,0.15)">📱</div>
+        <div class="stack-info">
+          <div class="stack-tool">Mobile (Android + iOS)</div>
+          <div class="stack-desc" style="color:var(--ld-red)">No observability. Anomalies reported by customers, not engineering.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-col">
+      <svg class="arrow-svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </div>
+
+    <div class="stack-col ld-col">
+      <h3>LaunchDarkly Covers</h3>
+
+      <div class="stack-row">
+        <div class="stack-icon icon-ld">📊</div>
+        <div class="stack-info">
+          <div class="stack-tool">Logs, Traces &amp; Metrics</div>
+          <div class="stack-desc">Dual-ship from Datadog or replace app-level monitoring. No log retention caps. Predictable pricing, no overages.</div>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <div class="stack-icon icon-ld">🎥</div>
+        <div class="stack-info">
+          <div class="stack-tool">Session Replay + Error Triage</div>
+          <div class="stack-desc">Full user sessions correlated to errors and flag state. Source maps pinpoint exact line of code. Engineering-first, not just analytics.</div>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <div class="stack-icon icon-green">⚡</div>
+        <div class="stack-info">
+          <div class="stack-tool">Automated Rollback</div>
+          <div class="stack-desc">Guarded releases monitor metrics in real time. Anomaly detected → automatic flag rollback in 200ms. Blast radius contained automatically.</div>
+        </div>
+      </div>
+
+      <div class="stack-row">
+        <div class="stack-icon icon-green">📱</div>
+        <div class="stack-info">
+          <div class="stack-tool">Mobile (Android Kotlin + iOS Swift)</div>
+          <div class="stack-desc" style="color:var(--ld-green)">Native SDKs. Be first to know on mobile anomalies — before your customers call.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAP CALLOUT -->
+  <div class="gap-bar">
+    <div class="gap-dot"></div>
+    <p><strong>The core gap you named:</strong> Mobile observability is zero. Customer support is your anomaly detector. LaunchDarkly closes this immediately with native Android + iOS SDKs and automated alerting tied directly to your feature flag releases.</p>
+  </div>
+
+  <!-- VALUE PROPS -->
+  <div class="section-label">Why It Fits</div>
+  <div class="value-grid">
+    <div class="value-card v1">
+      <div class="value-num">200ms</div>
+      <div class="value-label">Rollback Speed</div>
+      <div class="value-body">Flag-based rollbacks are instant. No redeployments. Blast radius is measurable — know exactly how many users were affected.</div>
+    </div>
+    <div class="value-card v2">
+      <div class="value-num">∞</div>
+      <div class="value-label">Log Retention</div>
+      <div class="value-body">No 2-week cap. Look back as far as you need — critical when debugging one-off holiday bugs weeks after the fact.</div>
+    </div>
+    <div class="value-card v3">
+      <div class="value-num">$0</div>
+      <div class="value-label">Surprise Overages</div>
+      <div class="value-body">Predictable, flat pricing. No accidental $10K clicks from enabling a new service. Observability decisions stay engineering decisions, not financial ones.</div>
+    </div>
+  </div>
+
+  <!-- FIT TABLE -->
+  <div class="fit-section">
+    <div class="section-label">Challenge → Solution Map</div>
+    <div class="fit-rows">
+
+      <div class="fit-row">
+        <div class="fit-challenge">Mobile anomaly detection gap</div>
+        <div class="fit-solution">Native Android + iOS SDKs with automated alerting. Engineering knows before customers do.</div>
+        <div class="fit-badge badge-add">Fills Gap</div>
+      </div>
+
+      <div class="fit-row">
+        <div class="fit-challenge">Datadog log retention (2 wks)</div>
+        <div class="fit-solution">Dual-ship app-level logs to LD. Extended retention, no cap, fraction of the cost.</div>
+        <div class="fit-badge badge-reduce">Reduces Cost</div>
+      </div>
+
+      <div class="fit-row">
+        <div class="fit-challenge">Manual flag rollbacks</div>
+        <div class="fit-solution">Guarded releases auto-monitor metrics and roll back on regression. What you do today — automated.</div>
+        <div class="fit-badge badge-replace">Automates</div>
+      </div>
+
+      <div class="fit-row">
+        <div class="fit-challenge">Fragmented stack (DD + FullStory + Bugsnag)</div>
+        <div class="fit-solution">Single correlated view: session replay + errors + logs + traces + flag state. One place, full picture.</div>
+        <div class="fit-badge badge-replace">Consolidates</div>
+      </div>
+
+      <div class="fit-row">
+        <div class="fit-challenge">Datadog financial overages</div>
+        <div class="fit-solution">Flat predictable pricing. No volume spikes, no surprise bills. Decisions based on app health, not budget.</div>
+        <div class="fit-badge badge-reduce">Reduces Cost</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-note">Prepared by Olivia Diallo · LaunchDarkly · odiallo@launchdarkly.com</div>
+    <div class="footer-cta">Next step: 45-min deep dive on mobile + cost model →</div>
+  </div>
+
+
+
+</body></html>
